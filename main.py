@@ -1,7 +1,8 @@
+
+import httpx
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
-import httpx
-import asyncio
+
 from settings import settings
 
 # ----------------------------------------------------------------------
@@ -73,7 +74,7 @@ async def get_weather(
         data = response.json()
     except httpx.HTTPStatusError as e:
         raise HTTPException(status_code=e.response.status_code, detail=f"External API error: {e.response.status_code}")
-    except httpx.RequestError as e:
+    except httpx.RequestError:
         raise HTTPException(status_code=503, detail="External API is unavailable or timed out.")
 
     # 3.1. Нормализация ответа
@@ -107,7 +108,7 @@ async def get_forecast(
         data = response.json()
     except httpx.HTTPStatusError as e:
         raise HTTPException(status_code=e.response.status_code, detail=f"External API error: {e.response.status_code}")
-    except httpx.RequestError as e:
+    except httpx.RequestError:
         raise HTTPException(status_code=503, detail="External API is unavailable or timed out.")
 
     # 3.2. Нормализация ответа
